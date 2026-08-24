@@ -931,7 +931,7 @@ wheels = [
 [[package]]
 name = "pydpeet"
 version = "0.5.0"
-source = { git = "ssh://git@git.tu-berlin.de/eet_public/pydpeet.git?tag=v0.5.0#3f0c05d81b113885ec10dfd855f6ff66bf4b1cb8" }
+source = { git = "https://github.com/eet-tub/pydpeet.git?rev=711a0b1da218b493b51a9c27639b46413985edda#711a0b1da218b493b51a9c27639b46413985edda" }
 dependencies = [
     { name = "bibtexparser" },
     { name = "ipykernel" },
@@ -1232,7 +1232,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "pydpeet", git = "ssh://git@git.tu-berlin.de/eet_public/pydpeet.git?tag=v0.5.0" }]
+requires-dist = [{ name = "pydpeet", git = "https://github.com/eet-tub/pydpeet.git?rev=711a0b1da218b493b51a9c27639b46413985edda" }]
 
 [package.metadata.requires-dev]
 dev = [{ name = "ruff", specifier = ">=0.15.6" }]
