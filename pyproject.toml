@@ -1,0 +1,41 @@
+[project]
+name = "test-eval"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "PyDPEET",
+]
+
+[project.scripts]
+test-eval = "test_eval.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/test_eval"]
+
+[tool.uv.sources]
+PyDPEET = { git = "ssh://git@git.tu-berlin.de/eet_public/pydpeet.git", tag = "v0.5.0" }
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.6",
+]
+
+[tool.ruff]
+line-length = 100  # formatter wraps here; not a hard lint error (E501 is ignored below)
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes (undefined names, unused imports)
+    "I",   # isort (import ordering)
+    "B",   # bugbear (common bugs and design issues)
+    "UP",  # pyupgrade (modernise syntax)
+]
+ignore = [
+    "E501",  # line length — formatter's job, not a lint error
+]
