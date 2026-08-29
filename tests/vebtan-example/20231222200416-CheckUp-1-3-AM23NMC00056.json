@@ -1,0 +1,35 @@
+{
+  "testSingle": 22,
+  "batteryCells": [
+    {
+      "batteryCell": {
+        "id": 18,
+        "name": "AM23NMC00056"
+      },
+      "batteryBatch": {
+        "id": 8,
+        "name": "AM23 (NMC)"
+      },
+      "batteryType": {
+        "id": 6,
+        "name": "LG M50LT",
+        "manufacturer": null,
+        "cathode": "NMC811 (meas)",
+        "anode": "Graphite (meas)",
+        "vNom": "3.69",
+        "cNom": "4.8",
+        "eNom": "18.2",
+        "vMax": "4.2",
+        "vMin": "2.5",
+        "mass": "67.5",
+        "dimensions": "21700",
+        "tChgMin": "0",
+        "tChgMax": "45",
+        "tDisMin": "-20",
+        "tDisMax": "55",
+        "tStoMin": "-20",
+        "tStoMax": "55"
+      }
+    }
+  ]
+}
