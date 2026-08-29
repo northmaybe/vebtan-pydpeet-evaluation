@@ -85,3 +85,41 @@ def plot_ocv(ocv_blocks, config, out):
     for block in ocv_blocks:
         ax.plot(block["SOC"], block["Voltage[V]"], color=SERIES, linewidth=1.5)
     _save(out)
+
+
+def plot_temperature(df, config, out):
+    """Cell temperature over cycle count.
+
+    The y-axis is limited to physically plausible values: a defective sensor reading
+    (here a single sample at 377 °C) would otherwise flatten the whole curve.
+    """
+    temperature = df["Temperature[°C]"]
+    plausible = temperature[temperature < 100]
+    ax = _axes("Equivalent full cycles", "Temperature [°C]")
+    ax.plot(df["EquivalentFullCycles"], temperature, color=SERIES, linewidth=0.6)
+    ax.set_ylim(plausible.min() - 2, plausible.max() + 2)
+    _save(out)
+
+
+def plot_current(df, config, out, cycles=None):
+    """Charge (positive) and discharge (negative) current over cycle count.
+
+    With `cycles` set, only the first that many cycles are drawn; over the full test the
+    traces overlap into a solid block, which shows the envelope but not the shape. The
+    right axis gives the same current as a C-rate, i.e. relative to the nominal capacity
+    from the db json.
+    """
+    window = df if cycles is None else df[df["EquivalentFullCycles"] <= cycles]
+    ax = _axes("Equivalent full cycles", "Current [A]")
+    ax.plot(
+        window["EquivalentFullCycles"],
+        window["Current[A]"],
+        color=SERIES,
+        linewidth=1.2 if cycles else 0.5,
+    )
+    ax.axhline(0, color=MUTED, linewidth=0.8)
+    c_rate = ax.secondary_yaxis(
+        "right", functions=(lambda a: a / config.c_ref, lambda c: c * config.c_ref)
+    )
+    c_rate.set_ylabel("Current [C]")
+    _save(out)

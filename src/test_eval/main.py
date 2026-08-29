@@ -19,7 +19,13 @@ from pydpeet import (
 )
 from pydpeet.vebtan.read import read_db_parquet_battery_config_pair
 
-from test_eval.plot import plot_capacity_fade, plot_ocv, plot_resistance_growth
+from test_eval.plot import (
+    plot_capacity_fade,
+    plot_current,
+    plot_ocv,
+    plot_resistance_growth,
+    plot_temperature,
+)
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "tests/vebtan-example"
 OUT_DIR = Path(__file__).resolve().parents[2] / "tests/out"
@@ -75,6 +81,9 @@ def evaluate_file(parquet):
     plot_capacity_fade(df, config, OUT_DIR / f"{parquet.stem}-capacity.png")
     plot_resistance_growth(df, config, OUT_DIR / f"{parquet.stem}-resistance.png")
     plot_ocv(ocv_blocks, config, OUT_DIR / f"{parquet.stem}-ocv.png")
+    plot_temperature(df, config, OUT_DIR / f"{parquet.stem}-temperature.png")
+    plot_current(df, config, OUT_DIR / f"{parquet.stem}-current-small.png", cycles=12)
+    plot_current(df, config, OUT_DIR / f"{parquet.stem}-current-big.png")
 
 
 def main() -> None:
